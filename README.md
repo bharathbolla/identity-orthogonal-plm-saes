@@ -1,27 +1,27 @@
-# Beyond Amino-Acid Identity: Identity-Orthogonal Sparse Autoencoders in Protein Language Models
+# Beyond Sequence Identity: Orthogonal Sparse Autoencoders Isolate 3D Structural and Allosteric Circuits in Protein Language Models
 
-Official code, verified experiment metrics, interactive 3D PyMOL sessions, and ESM-2 3B Google Colab notebook for **Identity-Orthogonal Sparse Autoencoders (Orth-SAEs)** isolating deep 3D structural and allosteric circuits across protein language models (ESM-2 & ESM-C).
+Official code, verified experiment metrics, interactive 3D PyMOL sessions, and ESM-2 3B Google Colab extension template for **Identity-Orthogonal Sparse Autoencoders (Orth-SAEs)** evaluating local-confound removal, masked-partner model coupling, and structural feature discovery in protein language models (ESM-2 & ESM-C).
 
 ## Overview
 
-Standard sparse autoencoders (SAEs) trained on raw protein language model (PLM) hidden states devote substantial capacity to memorizing local sequence identity (center amino acid, flanking windows, and chain position) rather than folded 3D geometry. We introduce **Identity-Orthogonal Sparse Autoencoders (Orth-SAEs)**, which project out a train-only rank-105 linear local sequence-and-position subspace ($h_{\mathrm{ctx}} = (I - P_{\mathrm{local}})(h - \mu)$) strictly prior to SAE training.
+Standard sparse autoencoders (SAEs) trained on raw protein language model (PLM) hidden states devote substantial capacity to encoding local amino-acid identity, flanking sequence windows, and chain position rather than non-local structural context. **Identity-Orthogonal Sparse Autoencoders (Orth-SAEs)** project out a training-derived rank-105 additive linear local sequence-and-position subspace ($h_{\mathrm{ctx}} = (I - P_{\mathrm{local}})(h - \mu)$) immediately prior to dictionary learning, separating local sequence bookkeeping for controlled interpretation while recombining both channels for conditional output reconstruction.
 
 ### Headline Verified Results
 
-- **Conserved Four-Phase W-Curve & 3D Broadcast (ESM-2 35M/150M/650M & ESM-C 600M):** Out-of-sample local sequence variance drops from `100.0%` at the input embedding to `13.5%–14.1%` at `66%–73%` depth (`~86%` pure non-local context), before peaking (`+9.80 pp` ESM-2 L30; `+10.85 pp` ESM-C L31) and broadcasting mutational shocks `5.8×–8.3×` more strongly to distant 3D contacts (`<8 Å`, `|j−m| ≥ 6`) than to sequence-separation-matched non-contacts (`>14 Å`).
-- **Zero Single-Letter Switches & Verified `<mask>` 3D Allostery:** Orth-SAEs eliminate single-amino-acid detectors to **`0.00%`** across all `13,431` active orthogonal latents (vs. `0.98%–1.28%` raw), improve pure-context FVU at both 150M and 650M scales, cut decoder letter leakage `12×–36×`, and—when recombined with the separated local frame—recover through-space allostery across `8/9` held-out folds (`+6.25 pp` paired median gain, Wilcoxon `p = 0.012`), including atomic PyMOL case studies on **CALM1 M72L → `<mask>` Val56 (`78.8%`)** and **GFP N144A → `<mask>` Asn170 (`101.8%`)**.
-- **Universal Cross-Fold Pure-3D Switches:** Under joint AA+fold OLS residualization across 15 unrelated AlphaFold2 folds (`3,181` residues), `37.3%–52.3%` of active orthogonal latents exhibit strong pure-3D selectivity (`2.3×–3.2×` above within-fold permutation nulls), revealing reusable 3D contact hubs (`#38`, `#1073`), 10 Å buried core packing (`#648`), α-helix (`#954`), and flexible loop (`#1201`) switches across CALM1, GFP, and DHFR.
-- **Cross-Fold ProteinGym DMS Transfer & Scope Bounds (`5,250` variants, 15 folds):** Under strict Leave-One-Fold-Out (LOFO) evaluation, coupling the separated local frame with compact `1×` Orth-Matryoshka prefixes outperforms raw SAEs on `13/15` unseen folds (`+0.0075` mean Δ Spearman ρ, `p = 0.0054`), while confirming sparse probes complement rather than replace calibrated zero-shot dense likelihoods.
+- **Conserved Four-Phase W-Curve & Final-Layer 3D Contact Coupling (ESM-2 35M/150M/650M & ESM-C 600M):** Held-out local subspace energy drops from `100.0%` at the input embedding to `13.5%–14.1%` at `66%–73%` depth before rebounding at the output layer (`43.8%–59.9%`). Late-layer conditional non-local recovery peaks at `+9.80 pp` (ESM-2 650M block 30, transductive per-layer sweep) and `+10.85 pp` (ESM-C 600M block 31, strictly train-only sweep; `11.5×` above gibberish), with final-layer off-site responses `5.8×–8.3×` stronger at 3D contacts (`<8 Å`, `|j−m| ≥ 6`) than at nearest-separation non-contacts (`>14 Å`).
+- **Zero Single-AA-Pure Features & Symmetric `<mask>` Model Coupling:** Pre-SAE projection reduces single-amino-acid-pure features (`≥90%` purity) to **`0.00%`** across all `13,431` active seed-0 orthogonal latents (vs. `0.98%–1.28%` in Raw-Matryoshka), lowers seed-0 matched projected-output residual FVU at both 150M and 650M scales (full 3-seed native-target FVU mean ± SD in Supplementary Table S1), and cuts decoder nuisance energy `12×–36×`. Across 9 held-out non-GB1 proteins (`156` contact-paired mutations), recombining Orth-Matryoshka with the separated local channel improves masked-partner logit projection over the local channel alone on `8/9` proteins (`+6.25 pp` median paired gain, nominal Wilcoxon `p = 0.012`; Holm-adjusted `p = 0.070` across 7 contrasts; no significant difference detected vs. symmetric coupled Raw-Matryoshka, `p = 0.73`), while nearest-separation non-contacts show a median dense logit-norm ratio of `0.396×` relative to 3D contacts. Illustrative PyMOL case studies visualize **CALM1 M72L → `<mask>` Val56 (`78.8%`)** and **GFP N144A → `<mask>` Asn170 (`101.8%` directional overshoot)**.
+- **Exploratory 15-Protein Additive-Covariate Structural Atlas:** Under additive AA+protein OLS adjustment across 15 AlphaFold2 proteins (`3,181` residues), `37.3%–52.3%` of active orthogonal latents show strong adjusted structural associations (`|d_resid| ≥ 0.50`, `2.3×–3.2×` above a single within-protein permutation null; comparable to Raw-Matryoshka `43.4%–46.3%`), highlighting multi-protein contact hubs (`#38`, `#1073`), Cβ core-burial (`#648`), α-helix (`#954`), and low-pLDDT confidence (`#1201`) features across CALM1, GFP, and DHFR.
+- **Leave-One-Protein-Out (LOPO) ProteinGym DMS Transfer (`5,250` variants, 15 distinct proteins):** Coupling the separated local frame with compact `1×` Orth-Matryoshka prefixes outperforms `1×` Raw-Matryoshka on `13/15` held-out proteins (`+0.0075` mean Δ Spearman ρ, unadjusted `p = 0.0054`), whereas the incremental gain over the separated local channel alone (`+0.0022 Δρ`, `9/15`, `p = 0.39`) is non-significant and no sparse probe surpasses ESM-2 650M wild-type-marginal (WT-marginal) likelihoods after Holm correction.
 
 ## Repository Structure
 
 ```text
-├── experiments/       # Core PyTorch/ESM experiment execution scripts (P0–P5 + Round-2 causal/atlas/DMS repairs)
-├── notebooks/         # Google Colab notebook for scaling Identity-Orthogonal SAEs to ESM-2 3B (Layer 33)
+├── experiments/       # Core PyTorch/ESM experiment execution scripts (SWISS-PROT W-curves, 3-seed SAEs, causal/atlas/DMS suites)
+├── notebooks/         # Google Colab extension template for scaling Identity-Orthogonal SAEs to ESM-2 3B (Layer 33; not executed for manuscript metrics)
 ├── pymol/             # Atomic case-study extraction, PyMOL rendering scripts, AF2 PDBs, and interactive .pse sessions
 ├── results/           # Complete verified JSON and CSV numerical ledgers (master_paper2_metrics.json, etc.)
 ├── figures/           # Final 300-DPI main (Figs. 1–8) and supplementary (Figs. S1–S2) figures
-└── paper/             # Manuscript PDF and Supplementary Information PDF
+└── paper/             # Standard Preprint PDF and Supplementary Information PDF
 ```
 
 ## Quick Start
@@ -36,13 +36,13 @@ python experiments/exp_p3_multifamily_all_layers.py
 python experiments/exp_p1_identity_orthogonal_sae.py
 python experiments/exp_p2_650m_l30_orth_sae_and_allostery.py
 
-# 3. 15-fold AA+fold-residualized 3D atlas, symmetric <mask> allostery, and ProteinGym LOFO benchmark
+# 3. 15-protein additive-adjusted structural atlas, symmetric <mask> coupling, and ProteinGym LOPO benchmark
 python experiments/exp_p4_15fold_biophysical_atlas.py
 python experiments/exp_p5_cross_fold_transfer_dms.py
 python experiments/exp_round2_lab_in_the_loop_repairs.py
 ```
 
-For interactive 3D inspection of calmodulin (`M72L`), GFP (`N144A`), and DHFR universal 3D switches, open any `.pse` file in `pymol/sessions/` using open-source [PyMOL](https://www.pymol.org/).
+For interactive 3D inspection of calmodulin (`M72L`), GFP (`N144A`), and DHFR structural features, open any `.pse` file in `pymol/sessions/` using open-source [PyMOL](https://www.pymol.org/).
 
 ## Acknowledgments
 
