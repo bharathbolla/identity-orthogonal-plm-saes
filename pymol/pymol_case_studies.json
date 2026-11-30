@@ -1,0 +1,153 @@
+{
+  "allosteric_case_studies": {
+    "CALM1": {
+      "short": "CALM1",
+      "dms_id": "CALM1_HUMAN_Weile_2017",
+      "pdb_path": "H:\\Projects\\Research\\Mech Interpretabil;ity of Biological FM\\Papers and Submissions\\BICOB-2027\\Paper2_Beyond_Alphabet_Contextual_PLM_SAEs\\pymol_assets\\CALM1.pdb",
+      "seq_len": 149,
+      "mutant": "M72L",
+      "mut_pos1": 72,
+      "wt_aa": "M",
+      "mut_aa": "L",
+      "dms_score": 1.101,
+      "wt_window": "PEFLTMMARKM",
+      "c_star_pos1": 56,
+      "c_star_aa": "V",
+      "c_star_dist_a": 4.06,
+      "c_star_seq_sep": 16,
+      "nc_star_pos1": 88,
+      "nc_star_aa": "E",
+      "nc_star_dist_a": 15.3,
+      "nc_star_seq_sep": 16,
+      "rec_dense_pct": 73.8,
+      "rec_pnuis_pct": 33.2,
+      "rec_orth_mat_coupled_pct": 78.8,
+      "rec_raw_mat_coupled_pct": -22.9,
+      "select_score": 96.52
+    },
+    "GFP": {
+      "short": "GFP",
+      "dms_id": "GFP_AEQVI_Sarkisyan_2016",
+      "pdb_path": "H:\\Projects\\Research\\Mech Interpretabil;ity of Biological FM\\Papers and Submissions\\BICOB-2027\\Paper2_Beyond_Alphabet_Contextual_PLM_SAEs\\pymol_assets\\GFP.pdb",
+      "seq_len": 238,
+      "mutant": "N144A",
+      "mut_pos1": 144,
+      "wt_aa": "N",
+      "mut_aa": "A",
+      "dms_score": 3.706,
+      "wt_window": "HKLEYNYNSHN",
+      "c_star_pos1": 170,
+      "c_star_aa": "N",
+      "c_star_dist_a": 5.93,
+      "c_star_seq_sep": 26,
+      "nc_star_pos1": 118,
+      "nc_star_aa": "T",
+      "nc_star_dist_a": 29.16,
+      "nc_star_seq_sep": 26,
+      "rec_dense_pct": 60.0,
+      "rec_pnuis_pct": 19.3,
+      "rec_orth_mat_coupled_pct": 101.8,
+      "rec_raw_mat_coupled_pct": 48.9,
+      "select_score": 108.95
+    }
+  },
+  "switch_residue_maps": {
+    "CALM1": {
+      "pdb_path": "H:\\Projects\\Research\\Mech Interpretabil;ity of Biological FM\\Papers and Submissions\\BICOB-2027\\Paper2_Beyond_Alphabet_Contextual_PLM_SAEs\\pymol_assets\\CALM1.pdb",
+      "seq_len": 149,
+      "f650_1073_3d_hub": [],
+      "f650_648_core_burial": [
+        32,
+        59,
+        68,
+        105
+      ],
+      "f650_954_alpha_helix": [
+        14,
+        34,
+        70,
+        87,
+        107
+      ],
+      "f650_1201_flexibility": [],
+      "f150_38_panfold_hub": [
+        106
+      ],
+      "f150_431_core_burial": [
+        89
+      ]
+    },
+    "GFP": {
+      "pdb_path": "H:\\Projects\\Research\\Mech Interpretabil;ity of Biological FM\\Papers and Submissions\\BICOB-2027\\Paper2_Beyond_Alphabet_Contextual_PLM_SAEs\\pymol_assets\\GFP.pdb",
+      "seq_len": 238,
+      "f650_1073_3d_hub": [
+        31,
+        44,
+        108,
+        110
+      ],
+      "f650_648_core_burial": [],
+      "f650_954_alpha_helix": [],
+      "f650_1201_flexibility": [],
+      "f150_38_panfold_hub": [
+        27,
+        42,
+        44,
+        123,
+        141,
+        150
+      ],
+      "f150_431_core_burial": []
+    },
+    "DHFR": {
+      "pdb_path": "H:\\Projects\\Research\\Mech Interpretabil;ity of Biological FM\\Papers and Submissions\\BICOB-2027\\Paper2_Beyond_Alphabet_Contextual_PLM_SAEs\\pymol_assets\\DHFR.pdb",
+      "seq_len": 159,
+      "f650_1073_3d_hub": [
+        3,
+        4,
+        39,
+        41,
+        91,
+        92,
+        107,
+        111
+      ],
+      "f650_648_core_burial": [
+        95,
+        96
+      ],
+      "f650_954_alpha_helix": [
+        104
+      ],
+      "f650_1201_flexibility": [
+        117
+      ],
+      "f150_38_panfold_hub": [
+        3,
+        4,
+        5,
+        40,
+        41,
+        42,
+        59,
+        60,
+        61,
+        62,
+        91,
+        93,
+        94,
+        110,
+        111,
+        112
+      ],
+      "f150_431_core_burial": [
+        7,
+        15,
+        43,
+        81,
+        97,
+        151
+      ]
+    }
+  }
+}

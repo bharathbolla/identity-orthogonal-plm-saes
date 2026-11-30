@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+.venv/
+.ipynb_checkpoints/
+.DS_Store
